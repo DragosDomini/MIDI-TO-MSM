@@ -1,0 +1,34 @@
+# Gradle & build outputs
+.gradle/
+build/
+app/build/
+.build-outputs/
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# Kotlin & IDE / Studio
+.kotlin/
+.idea/
+*.iml
+.DS_Store
+local.properties
+
+# AI Studio internal & environment
+.aistudio/
+.env
+.env.*
+!.env.example
+
+# Signing & keystores
+*.jks
+*.keystore
+*.keystore.base64
+debug.keystore*
+
+# Python / Chaquopy caches
+__pycache__/
+*.py[cod]
+
+
