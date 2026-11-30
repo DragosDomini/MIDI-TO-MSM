@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Fantasy Monster Sanctum Global Color Palette -->
+    <color name="sanctum_bg_top">#0B1210</color>
+    <color name="sanctum_bg_bottom">#060A09</color>
+    <color name="sanctum_stone_top">#1A2722</color>
+    <color name="sanctum_stone_bottom">#111A17</color>
+    <color name="sanctum_stone_elevated">#21312A</color>
+    <color name="sanctum_rune_stroke">#345246</color>
+    <color name="sanctum_gold_stroke">#C6923A</color>
+    <color name="sanctum_rune_emerald">#2EE59D</color>
+    <color name="sanctum_rune_teal">#2DD4BF</color>
+    <color name="sanctum_lantern_amber">#F59E0B</color>
+    <color name="sanctum_lantern_gold">#FCD34D</color>
+    <color name="sanctum_parchment">#F5EFE0</color>
+    <color name="sanctum_moss_muted">#9FB6AB</color>
+    <color name="sanctum_ink_dark">#0C1411</color>
+
+    <!-- Custom Typography & Text Styles -->
+    <style name="SanctumHeadingStyle">
+        <item name="android:textSize">18sp</item>
+        <item name="android:textColor">@color/sanctum_parchment</item>
+        <item name="android:letterSpacing">0.05</item>
+    </style>
+
+    <style name="SanctumBodyStyle">
+        <item name="android:textSize">14.5sp</item>
+        <item name="android:textColor">@color/sanctum_moss_muted</item>
+        <item name="android:lineSpacingMultiplier">1.08</item>
+    </style>
+
+    <style name="SanctumTitleStyle">
+        <item name="android:textSize">26sp</item>
+        <item name="android:textColor">@color/sanctum_parchment</item>
+        <item name="android:letterSpacing">0.08</item>
+    </style>
+</resources>

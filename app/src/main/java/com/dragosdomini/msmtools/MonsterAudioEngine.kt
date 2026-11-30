@@ -144,6 +144,7 @@ object MonsterAudioEngine {
     private var metronomeVolume: Float = 0.6f
     private var loopEnabled: Boolean = false
     private var metronomeEnabled: Boolean = false
+    private var uiSfxEnabled: Boolean = true
 
     private var currentTrackIndex: Int? = null
     private var currentMonsterId: String? = null
@@ -244,6 +245,18 @@ object MonsterAudioEngine {
 
     fun isMetronomeEnabled(): Boolean = metronomeEnabled
 
+    fun setUiSfxEnabled(enabled: Boolean) {
+        uiSfxEnabled = enabled
+    }
+
+    fun isUiSfxEnabled(): Boolean = uiSfxEnabled
+
+    fun clearMuteAndSolo() {
+        mutedTracks.clear()
+        soloTracks.clear()
+        refreshActiveStreamVolumes()
+    }
+
     fun resetMixerState() {
         trackVolumes.clear()
         mutedTracks.clear()
@@ -252,6 +265,8 @@ object MonsterAudioEngine {
         metronomeVolume = 0.6f
         loopEnabled = false
         metronomeEnabled = false
+        uiSfxEnabled = true
+        refreshActiveStreamVolumes()
     }
 
     private fun refreshActiveStreamVolumes() {
@@ -340,6 +355,7 @@ object MonsterAudioEngine {
     }
 
     fun playUiTap(context: Context) {
+        if (!uiSfxEnabled) return
         val sId = loadStudioSample(context, "ui_tap.ogg")
         if (sId != 0) {
             ensureSoundPool(context).play(sId, 0.55f * masterVolume, 0.55f * masterVolume, 0, 0, 1.0f)
@@ -347,6 +363,7 @@ object MonsterAudioEngine {
     }
 
     fun playUiConfirm(context: Context) {
+        if (!uiSfxEnabled) return
         val sId = loadStudioSample(context, "ui_confirm.ogg")
         if (sId != 0) {
             ensureSoundPool(context).play(sId, 0.65f * masterVolume, 0.65f * masterVolume, 0, 0, 1.0f)
@@ -354,6 +371,7 @@ object MonsterAudioEngine {
     }
 
     fun playUiToggle(context: Context) {
+        if (!uiSfxEnabled) return
         val sId = loadStudioSample(context, "ui_toggle.ogg")
         if (sId != 0) {
             ensureSoundPool(context).play(sId, 0.5f * masterVolume, 0.5f * masterVolume, 0, 0, 1.0f)

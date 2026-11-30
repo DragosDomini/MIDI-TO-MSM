@@ -1,28 +1,24 @@
-# MSM MIDI Tools for Android
+# Sanctum MSM Studio Converter for Android
 
-An Android application for converting Standard MIDI Files into **My Singing Monsters Composer (.msm)** compositions.
+An advanced Android application and multi-track MIDI toolkit for converting Standard MIDI Files into **My Singing Monsters Composer (.msm)** compositions, featuring an immersive dark fantasy monster sanctum aesthetic.
 
-This project is an Android/Kotlin adaptation of the original MSM MIDI Tools Python project.
+## Features
 
-### Credits
+- **Bidirectional Conversion**: Convert Standard MIDI Files (SMF) into `.msm` compressed compositions and vice-versa.
+- **Fantasy Monster Sanctum UI**: Rich dark fantasy visual design featuring carved stone surfaces, glowing runes, custom typography, edge-to-edge layout, and smooth pulse animations.
+- **Hamburger Menu & Volume Drawer**: Slide-out studio options drawer exposing master volume, metronome volume, UI sound effects toggles, loop/metronome controls, and quantization note divisions (1/8, 1/16, 1/32).
+- **Persistent Preferences**: Remembers your volume levels, mixer states, and preferences across app restarts via SharedPreferences.
+- **Monster Bestiary Catalog**: Explore all 67 composer slots, filter by instrument family/role, inspect verified pitch ranges, and audition acoustic sample portraits named after the monsters.
+- **Studio Mixer & Ensemble Playback**: Per-track volume sliders, mute/solo buttons, metronome click tracks, and synchronized multi-part ensemble auditions.
 
-This project builds upon the original Python MIDI-to-MSM project:
+## Copyright-Safe Asset Policy
 
-Original Project: msmctools by ar0x65FF
+All audio samples, portraits, and UI graphics are original or permissively licensed first-party assets. No proprietary copyrighted game audio files or graphics are included.
 
-Credit is retained for the original project's conversion research, MIDI-to-MSM format work, note mapping and song structure.
+## Credits
 
-The Android application, Kotlin implementation, Android interface and integration are maintained in this repository.
+This project builds upon conversion research and format work from `msmctools` by ar0x65FF.
 
-Please consult the original repository's license for applicable licens
+## Disclaimer
 
-### Disclaimer
-
-My Singing Monsters and My Singing Monsters Composer are properties of Big Blue Bubble or their respective owners/publishers.
-
-This is an independent community project and is not affiliated with or endorsed by Big Blue Bubble or the game's owners/publishers.
-
-Always back up your compositions before importing converted files.
-
-I do not hold any liability if any of the above mentioned game companies/persons decides to press charges against me or any asset or code used in the making of this tool.
-That liability would go to the original maker of the python code used in this repository, as this is powered mainly on that.
+My Singing Monsters and My Singing Monsters Composer are properties of Big Blue Bubble or their respective owners/publishers. This is an independent community project and is not affiliated with or endorsed by Big Blue Bubble.
