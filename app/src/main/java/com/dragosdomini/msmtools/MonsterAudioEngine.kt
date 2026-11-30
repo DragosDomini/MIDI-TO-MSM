@@ -27,6 +27,7 @@ object MonsterAudioEngine {
 
     private const val TAG = "MonsterAudioEngine"
     private const val VOICE_LIBRARY_DIR = "audio/sfx/Monsters/Singing"
+    private const val VOICE_LIBRARY_FALLBACK_DIR = "audio/sfx/Monsters"
     private const val STUDIO_SFX_DIR = "audio/sfx/Studio"
     private const val PORTRAITS_DIR = "images/portraits"
 
@@ -370,17 +371,27 @@ object MonsterAudioEngine {
         val isPercussion = monster.isPercussion
         val pool = ensureSoundPool(context)
 
-        val allAssets = try {
-            context.assets.list(VOICE_LIBRARY_DIR) ?: emptyArray()
-        } catch (e: Exception) {
-            Log.e(TAG, "Failed listing assets in $VOICE_LIBRARY_DIR", e)
-            emptyArray()
-        }
-
         val prefix = "11-${code}_monster_".lowercase()
-        val matchingFiles = allAssets
-            .filter { it.lowercase().startsWith(prefix) && !it.lowercase().contains("loop") && it.lowercase().endsWith(".ogg") }
-            .sorted()
+        val candidateDirs = listOf(VOICE_LIBRARY_DIR, VOICE_LIBRARY_FALLBACK_DIR)
+        var resolvedDir = VOICE_LIBRARY_DIR
+        var matchingFiles = emptyList<String>()
+
+        for (dir in candidateDirs) {
+            val allAssets = try {
+                context.assets.list(dir) ?: emptyArray()
+            } catch (e: Exception) {
+                Log.e(TAG, "Failed listing assets in $dir", e)
+                emptyArray()
+            }
+            val matches = allAssets
+                .filter { it.lowercase().startsWith(prefix) && !it.lowercase().contains("loop") && it.lowercase().endsWith(".ogg") }
+                .sorted()
+            if (matches.isNotEmpty()) {
+                resolvedDir = dir
+                matchingFiles = matches
+                break
+            }
+        }
 
         if (matchingFiles.isEmpty()) {
             Log.w(TAG, "No synthesized instrument assets found for ${monster.name} (code=$code)")
@@ -404,7 +415,7 @@ object MonsterAudioEngine {
                 staffWhiteKeys[wkIndex]
             }
 
-            val assetPath = "$VOICE_LIBRARY_DIR/$filename"
+            val assetPath = "$resolvedDir/$filename"
             var sId = pathPendingSound[assetPath] ?: 0
             if (sId == 0) {
                 try {

@@ -58,8 +58,11 @@ class MonsterAudioEngineTest {
 
     @Test
     fun allMonsterSingingRecordingsExistOnDisk() {
-        val assetDir = File(resolveAssetsRoot(), "audio/sfx/Monsters/Singing")
-        assertTrue("Singing directory must exist", assetDir.isDirectory)
+        val assetsRoot = resolveAssetsRoot()
+        val singingDir = File(assetsRoot, "audio/sfx/Monsters/Singing")
+        val monstersDir = File(assetsRoot, "audio/sfx/Monsters")
+        val assetDir = if (singingDir.isDirectory && !singingDir.list().isNullOrEmpty()) singingDir else monstersDir
+        assertTrue("Monsters audio directory must exist", assetDir.isDirectory)
 
         val filesOnDisk = assetDir.list()?.map { it.lowercase() } ?: emptyList()
 
