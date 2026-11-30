@@ -18,6 +18,7 @@ import android.view.Gravity
 import android.view.HapticFeedbackConstants
 import android.view.View
 import android.widget.Button
+import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ProgressBar
@@ -300,6 +301,33 @@ class MainActivity : ComponentActivity() {
         heroCard.addView(header)
         heroCard.addView(subtitle)
         heroCard.addView(specPill)
+        val catalogBtn = Button(this).apply {
+            text = "📚 Open Monster Catalog (Bestiary)"
+            isAllCaps = false
+            typeface = headingTypeface
+            textSize = 15f
+            setTextColor(Color.rgb(11, 17, 23))
+            background = GradientDrawable(
+                GradientDrawable.Orientation.LEFT_RIGHT,
+                intArrayOf(Color.rgb(245, 158, 11), Color.rgb(251, 191, 36))
+            ).apply {
+                cornerRadius = dp(12).toFloat()
+            }
+            minHeight = dp(48)
+            setPadding(dp(16), dp(10), dp(16), dp(10))
+            setOnClickListener { v ->
+                v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)
+                MonsterAudioEngine.playUiTap(this@MainActivity)
+                MonsterCatalogActivity.show(this@MainActivity) { true }
+            }
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply {
+                topMargin = dp(12)
+            }
+        }
+        heroCard.addView(catalogBtn)
         content.addView(heroCard)
 
         // MSM → MIDI
@@ -397,7 +425,25 @@ class MainActivity : ComponentActivity() {
         )
 
         scroll.addView(content)
-        setContentView(scroll)
+        val rootFrame = FrameLayout(this).apply {
+            background = GradientDrawable(
+                GradientDrawable.Orientation.TOP_BOTTOM,
+                intArrayOf(backgroundColor, backgroundBottomColor)
+            )
+        }
+        val drawer = StudioOptionsDrawer(
+            activity = this,
+            getSelectedMinimumNote = { selectedMinimumNote },
+            onSelectMinimumNote = { division ->
+                selectedMinimumNote = division
+                refreshResolutionButtons()
+            },
+            isHapticsEnabled = { true },
+            onToggleHaptics = { _ -> },
+            onRefreshMainUi = { analyzeAllTracks() }
+        )
+        drawer.attachToRoot(rootFrame, scroll)
+        setContentView(rootFrame)
     }
 
     // DATABASE
