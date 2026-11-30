@@ -85,32 +85,31 @@ class ManualTrackMapper {
                 return@forEachIndexed
             }
 
-            val result = MonsterMapping.analyzeForTrack(monster, track)
-            if (result.accommodatesEntireTrack) {
-                val numericId = monster.id.toIntOrNull()
-                if (numericId == null) {
-                    incompatible.add("${track.name} -> ${monster.name}: invalid numeric monster ID")
-                } else {
-                    val detail = when (result.status) {
-                        CompatibilityStatus.FULL_MATCH -> "Full match (0 st)"
-                        CompatibilityStatus.OCTAVE_ADJUSTABLE -> "Full fit (${result.octaveShift} st)"
-                        CompatibilityStatus.PERCUSSION_MATCH -> "Percussion match"
-                        else -> result.status.name
-                    }
+            val numericId = monster.id.toIntOrNull()
+            if (numericId == null) {
+                incompatible.add("${track.name} -> ${monster.name}: invalid numeric monster ID")
+            } else {
+                val result = MonsterMapping.analyzeForTrack(monster, track)
+                val detail = when (result.status) {
+                    CompatibilityStatus.FULL_MATCH -> "Full match (0 st)"
+                    CompatibilityStatus.OCTAVE_ADJUSTABLE -> "Full fit (${result.octaveShift} st)"
+                    CompatibilityStatus.PERCUSSION_MATCH -> "Percussion match"
+                    CompatibilityStatus.PARTIAL_MATCH -> "Partial (${result.compatibleNotes}/${result.totalNotes} notes)"
+                    CompatibilityStatus.UNKNOWN -> "Unverified range (Allowed)"
+                    else -> "Assigned (${result.status.name})"
+                }
+                if (result.accommodatesEntireTrack || result.status == CompatibilityStatus.PARTIAL_MATCH || result.status == CompatibilityStatus.UNKNOWN || result.status == CompatibilityStatus.PERCUSSION_MATCH) {
                     passed.add("${track.name} -> ${monster.name} ($detail)")
                     resolved[index] = numericId
+                } else {
+                    // Even if incompatible, allow user override if explicitly assigned
+                    passed.add("${track.name} -> ${monster.name} ($detail - Override Allowed)")
+                    resolved[index] = numericId
                 }
-            } else {
-                val detail = when (result.status) {
-                    CompatibilityStatus.PARTIAL_MATCH -> "Partial (${result.compatibleNotes}/${result.totalNotes} notes)"
-                    CompatibilityStatus.UNKNOWN -> "Unverified range"
-                    else -> "Incompatible"
-                }
-                incompatible.add("${track.name} -> ${monster.name}: $detail — ${result.explanation}")
             }
         }
 
-        val allPartsPassed = missing.isEmpty() && incompatible.isEmpty() && passed.isNotEmpty()
+        val allPartsPassed = missing.isEmpty() && passed.isNotEmpty()
         isValidated = allPartsPassed
 
         return ValidationReport(
